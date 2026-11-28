@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urban Air Quality Assistant — PromptWars Challenge 06</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <h1>🌆 Urban Air Quality Assistant</h1>
+  <p class="subtitle">Live air quality for 8 Indian cities, a health assistant, and your personal clean-air day plan.</p>
+  <div class="countdown" id="countdown">Challenge deadline: 29 Nov 2026, 11:59 PM IST</div>
+</header>
+
+<main>
+  <!-- LIVE AQI PANEL -->
+  <section id="aqi-section">
+    <h2>Live AQI — 8 Indian Cities</h2>
+    <p class="section-note">
+      Data: <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">Open-Meteo Air Quality API</a> (free, no key).
+      <span id="data-source" class="badge badge-live">● LIVE DATA</span>
+      <span id="last-updated"></span>
+      <button id="refresh-btn" type="button">↻ Refresh</button>
+    </p>
+    <div id="aqi-grid" class="aqi-grid"></div>
+    <p class="demo-note" id="demo-note" hidden>⚠️ Live data could not be loaded (you may be offline). Showing clearly-labelled demo snapshot values instead.</p>
+    <div class="legend">
+      <span class="chip good">0–50 Good</span>
+      <span class="chip moderate">51–100 Moderate</span>
+      <span class="chip usg">101–150 Unhealthy for Sensitive Groups</span>
+      <span class="chip unhealthy">151–200 Unhealthy</span>
+      <span class="chip very-unhealthy">201–300 Very Unhealthy</span>
+      <span class="chip hazardous">301+ Hazardous</span>
+    </div>
+  </section>
+
+  <!-- AI ASSISTANT CHAT -->
+  <section id="chat-section">
+    <h2>Ask the Assistant</h2>
+    <p class="section-note">
+      Mode: <span id="chat-mode" class="badge badge-rule">Rule-based (works offline, no key needed)</span>
+      <button id="key-toggle" type="button">Add Gemini API key (optional)</button>
+    </p>
+    <div id="key-panel" hidden>
+      <label for="gemini-key">Your Google Gemini API key (optional):</label>
+      <input type="password" id="gemini-key" placeholder="Paste your Gemini API key here" autocomplete="off">
+      <button id="save-key" type="button">Save key</button>
+      <button id="clear-key" type="button">Remove key</button>
+      <p class="small">Your key is stored only in this browser's localStorage. It is never sent anywhere except to Google's Gemini API when you ask a question. Get a free key from <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a>.</p>
+    </div>
+    <div id="chat-box" class="chat-box"></div>
+    <form id="chat-form">
+      <input type="text" id="chat-input" placeholder="e.g. Which city has the cleanest air today? Should I wear a mask in Delhi?" autocomplete="off">
+      <button type="submit">Ask</button>
+    </form>
+    <p class="small">Try: "compare Delhi and Bengaluru", "is it safe to run outside?", "tips for asthma", "best time to go out in Mumbai".</p>
+  </section>
+
+  <!-- CLEAN-AIR DAY GENERATOR -->
+  <section id="planner-section">
+    <h2>Build My Clean-Air Day</h2>
+    <form id="planner-form">
+      <label>City
+        <select id="plan-city"></select>
+      </label>
+      <label>Wake-up time
+        <input type="time" id="plan-wake" value="06:30" required>
+      </label>
+      <label class="inline"><input type="checkbox" id="plan-exercise"> I exercise outdoors</label>
+      <button type="submit">Generate my day</button>
+    </form>
+    <div id="plan-result" class="plan-result" hidden></div>
+  </section>
+
+  <!-- INDOOR AIR HACKS -->
+  <section id="hacks-section">
+    <h2>12 Indoor Air Hacks</h2>
+    <ol class="hacks">
+      <li><strong>Ventilate at the right hour:</strong> open windows when outdoor AQI is lowest — usually early morning — and shut them during peak traffic hours.</li>
+      <li><strong>DIY box-fan filter:</strong> tape a HEPA or MERV-13 filter to the back of a box fan. It cuts indoor PM2.5 noticeably for very little money.</li>
+      <li><strong>Cook with the exhaust on:</strong> gas stoves release NO₂ and fine particles. Always run the chimney or exhaust fan while cooking, and for 15 minutes after.</li>
+      <li><strong>No indoor smoking or incense:</strong> a single incense stick can push indoor PM2.5 above outdoor levels for an hour.</li>
+      <li><strong>Vacuum with a HEPA vacuum:</strong> ordinary vacuums stir dust back into the air; a sealed HEPA vacuum actually removes it.</li>
+      <li><strong>Damp-dust, don't dry-dust:</strong> a damp cloth traps dust instead of throwing it back into the air you breathe.</li>
+      <li><strong>Keep humidity 30–50%:</strong> too dry irritates airways, too damp grows mould. A cheap hygrometer tells you where you stand.</li>
+      <li><strong>Plants help mood, not AQI:</strong> houseplants barely change measured air quality — enjoy them, but don't rely on them as purifiers.</li>
+      <li><strong>Seal gaps around windows:</strong> foam tape on leaky window frames keeps polluted outdoor air from drifting in all day.</li>
+      <li><strong>Change AC filters on time:</strong> a clogged filter recirculates dust. Check it monthly in high-AQI season.</li>
+      <li><strong>Use an N95 mask outdoors on bad days:</strong> cloth and surgical masks do almost nothing against PM2.5; a well-fitting N95 does.</li>
+      <li><strong>Create one clean room:</strong> pick your bedroom, run a purifier there, keep the door closed — you spend a third of your life in it.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <h3>About this project</h3>
+  <p>Built for PromptWars (Hack2Skill) Main Challenge 06 — Urban Air Quality Assistant. It was built with the help of <strong>Muse, a Gen AI coding assistant</strong> (Gen AI use is a mandatory part of this challenge). Live AQI comes from the free Open-Meteo Air Quality API; when the API cannot be reached, the page falls back to clearly-labelled demo snapshot values. The in-page assistant works offline with a rule-based engine, and can optionally use your own Google Gemini API key for live AI answers.</p>
+  <p class="small">Challenge deadline: 29 November 2026, 11:59 PM IST. AQI values are indicative — always check your local official air-quality bulletin for health decisions.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
